@@ -1,0 +1,40 @@
+# (represents logged in as super user)
+\l will list the databases in the user account postgres.
+postgres database maintains the metadata information about the entire account.
+
+\du will list the roles
+
+CREATE USER asingi with password 'asingi123';
+
+CREATE DATABASE Dbtest with owner 'asingi';
+
+\q;
+will let you quit from the particular session
+
+It did not let me sign in after adding user
+psql -U asingi -d Dbtest -- failed
+
+1.--verify C:/Program Files/PostgreSQL/17/data/pg_hba.conf as below with either of algorithm been used:
+local   all   all   md5
+local   all   all   scram-sha-256
+
+2. --verify C:/Program Files/PostgreSQL/17/data/postgresql.conf
+#password_encryption = scram-sha-256
+
+#logged in as super user again
+
+3. ALTER USER asingi with PASSWORD 'asingi123'
+   GRANT ALL PRIVILEGES ON DATABASE dbtest TO asingi;
+
+4. verify the data is as per the above configuration files.
+ 	SHOW password_encryption;
+ 	SHOW port;
+ 	SHOW listen_addresses;
+ 	SELECT type, database, user_name, address, auth_method, error FROM pg_hba_file_rules;
+
+psql -U asingi -d dbtest -W (-W  forces the windows to prompt password)
+-worked after I added -W as my system did not prompt me to provide the password.
+
+\dt will list the tables(relations)
+
+only postgres has permissions to create databases
